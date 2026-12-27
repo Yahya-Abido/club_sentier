@@ -1,0 +1,230 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "19beeab6fa8c20d7180afbb6494662f8",
+    "entities": [
+      {
+        "tableName": "profil",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`idProfil` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `prenom` TEXT NOT NULL, `nom` TEXT NOT NULL, `niveau` TEXT NOT NULL, `dateCreation` TEXT NOT NULL, `photoChemin` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "idProfil",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "prenom",
+            "columnName": "prenom",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nom",
+            "columnName": "nom",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "niveau",
+            "columnName": "niveau",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dateCreation",
+            "columnName": "dateCreation",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "photoChemin",
+            "columnName": "photoChemin",
+            "affinity": "TEXT",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "idProfil"
+          ]
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "sentier",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`idSentier` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `nom` TEXT NOT NULL, `parc` TEXT NOT NULL, `region` TEXT, `distanceKm` REAL NOT NULL, `difficulte` TEXT NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "idSentier",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nom",
+            "columnName": "nom",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "parc",
+            "columnName": "parc",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "region",
+            "columnName": "region",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "distanceKm",
+            "columnName": "distanceKm",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "difficulte",
+            "columnName": "difficulte",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "idSentier"
+          ]
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "randonnee",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`idRandonnee` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `idProfil` INTEGER NOT NULL, `idSentier` INTEGER NOT NULL, `nomSortie` TEXT NOT NULL, `date` TEXT NOT NULL, `dureeMinutes` INTEGER NOT NULL, `note` INTEGER NOT NULL, `commentaire` TEXT, `latitude` REAL, `longitude` REAL, FOREIGN KEY(`idProfil`) REFERENCES `profil`(`idProfil`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`idSentier`) REFERENCES `sentier`(`idSentier`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "idRandonnee",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "idProfil",
+            "columnName": "idProfil",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "idSentier",
+            "columnName": "idSentier",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nomSortie",
+            "columnName": "nomSortie",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "date",
+            "columnName": "date",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dureeMinutes",
+            "columnName": "dureeMinutes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "note",
+            "columnName": "note",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "commentaire",
+            "columnName": "commentaire",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "latitude",
+            "columnName": "latitude",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "longitude",
+            "columnName": "longitude",
+            "affinity": "REAL",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "idRandonnee"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_randonnee_idProfil",
+            "unique": false,
+            "columnNames": [
+              "idProfil"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_randonnee_idProfil` ON `${TABLE_NAME}` (`idProfil`)"
+          },
+          {
+            "name": "index_randonnee_idSentier",
+            "unique": false,
+            "columnNames": [
+              "idSentier"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_randonnee_idSentier` ON `${TABLE_NAME}` (`idSentier`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "profil",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "idProfil"
+            ],
+            "referencedColumns": [
+              "idProfil"
+            ]
+          },
+          {
+            "table": "sentier",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "idSentier"
+            ],
+            "referencedColumns": [
+              "idSentier"
+            ]
+          }
+        ]
+      }
+    ],
+    "views": [],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '19beeab6fa8c20d7180afbb6494662f8')"
+    ]
+  }
+}
